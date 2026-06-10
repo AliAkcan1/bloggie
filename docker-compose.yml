@@ -1,0 +1,11 @@
+services:
+  server:
+    build: ./server
+    container_name: bloggie-server
+    ports:
+      - "5001:5000"
+    env_file:
+      - ./server/.env
+    environment:
+      - PORT=5000
+    restart: unless-stopped
